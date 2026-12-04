@@ -3,6 +3,7 @@
 import { Modal, Button } from "react-bootstrap";
 import MovieDetails from "./MovieDetails";
 import GetComment from "./GetComment";
+import PostComment from "./PostComment";
 
 function MovieModal({ show, onHide, movie }) {
     return (
@@ -15,17 +16,16 @@ function MovieModal({ show, onHide, movie }) {
             </Modal.Header>
 
             <Modal.Body>
-                {/* dettagli del film */}
-                {show && movie && (<MovieDetails key={movie.imdbID} movieId={movie.imdbID} />)}
-                <hr />
+                {show && movie && (
+                    <>
+                        {/* dettagli del film */}
+                        <MovieDetails key={movie.imdbID} movieId={movie.imdbID}/>
+                        <hr />
 
-                {/* recensioni */}
-                {show && movie && (<GetComment key={movie.imdbID} imdbID={movie.imdbID} />)}
-
-                <hr />
-
-                {/* form recensione */}
-
+                        {/* recensioni e form */}
+                        <GetComment key={movie.imdbID} imdbID={movie.imdbID} />
+                    </>
+                )}
             </Modal.Body>
 
             <Modal.Footer>

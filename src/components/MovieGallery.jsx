@@ -15,34 +15,64 @@ class MovieGallery extends Component {
         selectedMovie: null,
     };
 
+    searchTimeout = null;
+    controller = null;
+
     fetchMovies = async () => {
+        // annulla la richiesta precedente
+        this.controller?.abort();
+
+        // crea un nuovo controller
+        const controller = new AbortController();
+        this.controller = controller;
+
         this.setState({ isLoading: true, fetchError: null });
 
         try {
-            const response = await fetch(`${OMDB_APIURL}?apikey=${OMDB_KEY}&s=${this.props.search}`);
+            const response = await fetch(`${OMDB_APIURL}?apikey=${OMDB_KEY}&s=${this.props.search}`, { signal: controller.signal });
             if (!response.ok) { throw new Error(`HTTP ${response.status}`); }
 
             const data = await response.json();
             if (data.Response === "False") { throw new Error(data.Error); } // controllo l'errore specifico di OMDb
 
-            this.setState({ movies: data.Search });
+            // aggiorna i film solo se la richiesta non è annullata
+            if (!controller.signal.aborted) {
+                this.setState({ movies: data.Search });
+            }
 
         } catch (err) {
-            this.setState({ fetchError: err.message });
+            // ignora gli errori causati dall'annullamento
+            if (err.name !== "AbortError") {
+                this.setState({ fetchError: err.message });
+            }
         } finally {
-            this.setState({ isLoading: false })
+            if (!controller.signal.aborted) {
+                this.setState({ isLoading: false })
+            }
         }
     };
 
-    // esegue la GET al montaggio del componente
+    // esegue la GET al montaggio 
     componentDidMount() { this.fetchMovies(); }
 
-    // esegue nuovamente la GET quando cambia la ricerca
+    // aggiornamento della ricerca
     componentDidUpdate(prevProps) {
         if (prevProps.search !== this.props.search) {
-            this.fetchMovies();
+
+            this.controller?.abort();
+
+            // cancella il timer precedente
+            clearTimeout(this.searchTimeout);
+
+            // aspetta 400 ms prima di eseguire la GET
+            this.searchTimeout = setTimeout(() => {
+                this.fetchMovies();
+            }, 400);
         }
     }
+
+    // cancelliamo sia il timer che la richiesta in corso
+    componentWillUnmount() { clearTimeout(this.searchTimeout);  this.controller?.abort();}
 
     handleShow = (movie) => { this.setState({ showModal: true, selectedMovie: movie }); };
     handleClose = () => { this.setState({ showModal: false, selectedMovie: null }); };
