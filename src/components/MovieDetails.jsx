@@ -2,6 +2,7 @@
 import { Component } from "react";
 import { Row, Col, Spinner, Alert } from "react-bootstrap";
 import { OMDB_APIURL, OMDB_KEY } from "../data/api";
+import noPoster from "../assets/no-poster.png";
 
 class MovieDetails extends Component {
 
@@ -43,8 +44,20 @@ class MovieDetails extends Component {
                 {this.state.details && (
                     <Row>
                         <Col xs={12} md={4}>
-                            <img src={this.state.details.Poster} alt={this.state.details.Title} className="img-fluid w-100 rounded"/>
+                            <img
+                                src={!this.state.details.Poster || this.state.details.Poster === "N/A" ? noPoster : this.state.details.Poster} //gestione della locandina se non esiste
+                                alt={this.state.details.Title}
+                                className="img-fluid w-100 rounded"
+
+                                //gestione delle immagini che non si caricano 
+                                onError={(e) => {
+                                    if (e.currentTarget.getAttribute("src") !== noPoster) {
+                                        e.currentTarget.src = noPoster;
+                                    }
+                                }}
+                            />
                         </Col>
+
                         <Col xs={12} md={8}>
                             <p><strong>Anno:</strong> {this.state.details.Year}</p>
                             <p><strong>Genere:</strong> {this.state.details.Genre}</p>

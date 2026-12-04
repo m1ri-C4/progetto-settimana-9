@@ -3,6 +3,7 @@ import { STRIVE_APIURL, STRIVE_TOKEN } from "../data/api";
 import { Component } from "react";
 import { Spinner, Alert } from "react-bootstrap";
 import CommentList from "./CommentList";
+import PostComment from "./PostComment";
 
 
 class GetComment extends Component {

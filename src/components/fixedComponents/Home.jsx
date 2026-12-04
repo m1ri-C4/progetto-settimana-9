@@ -5,7 +5,7 @@ import { TfiLayoutGrid2Alt } from "react-icons/tfi";
 import { TfiLayoutGrid3Alt } from "react-icons/tfi";
 import MovieGallery from "../MovieGallery";
 
-function Home() {
+function Home({ query }) {
     return (
         <main className="netflix-main bg-dark" data-bs-theme="dark">
             <Container fluid>
@@ -23,12 +23,13 @@ function Home() {
                     </div>
                 </div>
 
-                <MovieGallery title="Fast" search="Fast" />
-
-                <MovieGallery title="The Lord of the Rings" search="Lord of the Rings" />
-
-                <MovieGallery title="Star Wars" search="Star Wars" />
-
+                {query.trim() !== "" ? (<MovieGallery title={`Risultati per: ${query}`} search={query} />) : 
+                (   <>
+                        <MovieGallery title="Fast" search="Fast" />
+                        <MovieGallery title="The Lord of the Rings" search="Lord of the Rings" />
+                        <MovieGallery title="Star Wars" search="Star Wars" />
+                    </>
+                )}
             </Container>
         </main>
     );

@@ -34,7 +34,15 @@ class MovieGallery extends Component {
         }
     };
 
+    // esegue la GET al montaggio del componente
     componentDidMount() { this.fetchMovies(); }
+
+    // esegue nuovamente la GET quando cambia la ricerca
+    componentDidUpdate(prevProps) {
+        if (prevProps.search !== this.props.search) {
+            this.fetchMovies();
+        }
+    }
 
     handleShow = (movie) => { this.setState({ showModal: true, selectedMovie: movie }); };
     handleClose = () => { this.setState({ showModal: false, selectedMovie: null }); };

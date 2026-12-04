@@ -2,10 +2,10 @@
 
 import logo from "../../assets/netflix.logo.png";
 
-import { Navbar, Nav, Container, Form} from "react-bootstrap";
+import { Navbar, Nav, Container, Form } from "react-bootstrap";
 import { FaBell, FaUser } from "react-icons/fa";
 
-function Navigation() {
+function Navigation({query, changeQuery}) {
     return (
         <Navbar expand="lg" data-bs-theme="dark" className="netflix-navbar">
             <Container fluid>
@@ -20,12 +20,16 @@ function Navigation() {
                         <Nav.Link href='#list'>My List</Nav.Link>
                     </Nav>
                     <Nav className="align-items-lg-center gap-0 gap-lg-3">
-                        <Form className="d-flex netflix-search">
+                        <Form className="d-flex netflix-search"
+                            onSubmit={(e) => e.preventDefault()}>
+
                             <Form.Control
                                 type="search"
                                 placeholder="Search"
                                 className="me-2"
                                 aria-label="Search"
+                                value={query}
+                                onChange={(e) => changeQuery(e.target.value)}
                             />
                         </Form>
                         <Nav.Link>KIDS</Nav.Link>
