@@ -1,6 +1,6 @@
 import { OMDB_APIURL, OMDB_KEY } from "../data/api";
 import { Component } from "react";
-import { Row, Col, Alert } from "react-bootstrap";
+import { Row, Col, Alert, Spinner } from "react-bootstrap";
 import MovieCard from "./MovieCard";
 import MovieModal from "./MovieModal";
 
@@ -43,7 +43,9 @@ class MovieGallery extends Component {
         const controller = new AbortController();
         this.controller = controller;
 
-        const { search, genre } = this.props;
+        const { search, genre = "all" } = this.props;
+        console.log("Ricerca:", search);
+        console.log("Genere:", genre);
 
         this.setState({
             isLoading: true,
@@ -145,15 +147,22 @@ class MovieGallery extends Component {
                     {this.props.title}
                 </h4>
 
+                {/* caricamento */}
+                {this.state.isLoading && (
+                    <div className="d-flex justify-content-center align-items-center py-5">
+                        <Spinner animation="border" variant="danger" />
+                    </div>
+                )}
+
                 {this.state.fetchError && (<Alert variant="danger"> {this.state.fetchError}</Alert>)}
 
                 {/* nessun film trovato */}
                 {!this.state.isLoading && !this.state.fetchError && this.state.movies.length === 0 && (
-                        <p className="text-secondary text-center py-4"> Nessun film trovato.</p>)}
+                    <p className="text-secondary text-center py-4"> Nessun film trovato.</p>)}
 
                 {!this.state.isLoading && !this.state.fetchError && this.state.movies.length > 0 && (
                     <Row className="g-2">
-                        {this.state.movies.map((movie) => (
+                        {this.state.movies.slice(0, 6).map((movie) =>  (
                             <Col key={movie.imdbID} xs={6} sm={4} md={3} lg={2} >
                                 <MovieCard movie={movie} onSelect={this.handleShow} />
                             </Col>))}

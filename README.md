@@ -1,97 +1,52 @@
-# 🎬 Netflix Clone
+# Netflix Clone – React
 
-### Catalogo di film e recensioni con React
+Progetto settimanale realizzato durante il percorso Full Stack AI Developer di EPICODE, con l'obiettivo di riprodurre l'interfaccia di Netflix attraverso React, integrando API esterne per la ricerca dei film, la visualizzazione dei dettagli e la gestione delle recensioni.
 
-**Progetto settimanale – Week 9 | EPICODE**
+## Funzionalità
 
-Un'interfaccia ispirata a Netflix, realizzata con **React**, **React Bootstrap** e due API esterne per consultare informazioni sui film e gestire le recensioni.
-
-[Repository GitHub](https://github.com/m1ri-C4/progetto-settimana-9)
+- Visualizzazione dinamica dei film attraverso OMDb API.
+- Tre gallerie principali:
+  - Harry Potter
+  - The Lord of the Rings
+  - Star Wars
+- Ricerca dinamica dei film attraverso la navbar.
+- Filtro per genere tramite select controllata.
+- Utilizzo combinato della ricerca e del filtro per genere.
+- Visualizzazione di massimo sei film per galleria.
+- Apertura di una modale al click sulla locandina.
+- Recupero dei dettagli dei film tramite IMDb ID.
+- Visualizzazione, pubblicazione ed eliminazione delle recensioni.
+- Valutazione dei film da 1 a 5.
+- Aggiornamento dinamico delle recensioni.
+- Gestione degli errori e degli stati di caricamento.
+- Messaggio dedicato in assenza di risultati.
+- Immagine sostitutiva per le locandine non disponibili.
+- Layout responsive ed effetti hover sulle card.
 
 ---
 
-## 📖 Descrizione
-
-L'applicazione riproduce una pagina di catalogo in stile Netflix. La schermata iniziale presenta tre sezioni dedicate a **Fast**, **The Lord of the Rings** e **Star Wars**. Le locandine vengono recuperate tramite **OMDb API** e mostrate in una griglia responsive.
-
-Selezionando una locandina si apre una **modale** con le informazioni del film e un'area dedicata alle recensioni. Le recensioni vengono lette, inserite ed eliminate tramite la **Strive School API**.
-
-È inoltre possibile cercare titoli tramite la barra di ricerca della navbar: durante la ricerca, le tre sezioni iniziali vengono sostituite dai risultati pertinenti.
-
-## ✨ Funzionalità
-
-- **Tre gallerie iniziali**: Fast, The Lord of the Rings e Star Wars.
-- **Ricerca dinamica** tramite input controllato, con aggiornamento dei risultati in base al testo digitato.
-- **Debounce di 400 ms** per ridurre le richieste mentre cambia la ricerca.
-- **AbortController** per annullare richieste precedenti non più necessarie.
-- **Card responsive** con locandine e immagine sostitutiva quando il poster è assente o non si carica.
-- **Modale** che mostra anno, genere, regista, durata, valutazione IMDb e trama del film.
-- **Recensioni associate al film** tramite il relativo `imdbID`.
-- **GET / POST / DELETE** per leggere, pubblicare ed eliminare recensioni.
-- **Aggiornamento delle recensioni** dopo l'invio, senza ricaricare la pagina.
-- **Spinner e messaggi di errore** nelle sezioni che prevedono caricamento o richieste API.
-- **Navbar responsive**, footer e interfaccia scura realizzati con React Bootstrap.
-
-> **Nota:** la select “Genres” (incluse le opzioni Fantasy e Azione aggiunte localmente) è un elemento grafico e **non applica filtri**. Anche i link secondari della navbar e del footer sono principalmente elementi di interfaccia. Attualmente, quando OMDb non trova un titolo, il componente mostra l'errore restituito dall'API; non è presente una schermata personalizzata “Nessun film trovato”.
-
-## 🛠️ Tecnologie utilizzate
+## Tecnologie utilizzate
 
 | Tecnologia | Utilizzo |
-| --- | --- |
-| React 19 | Componenti, props, state e ciclo di vita |
-| JavaScript (ES6+) | Logica applicativa, fetch e gestione degli eventi |
-| Vite 8 | Ambiente di sviluppo e build |
-| React Bootstrap 2 / Bootstrap 5 | Navbar, griglia, card, modale, form e responsive design |
-| React Icons | Icone della navigazione e del footer |
-| OMDb API | Ricerca e dettagli di film e serie |
-| Strive School API | Gestione delle recensioni con token Bearer |
-| CSS | Personalizzazioni grafiche e proporzioni dei poster |
+|---|---|
+| React | Componenti e gestione dell'interfaccia |
+| Vite | Ambiente di sviluppo |
+| JavaScript ES6+ | Logica applicativa |
+| React Bootstrap | Componenti grafici e layout responsive |
+| Bootstrap 5 | Stilizzazione e utility classes |
+| React Icons | Icone dell'interfaccia |
+| CSS3 | Personalizzazione grafica e animazioni |
+| OMDb API | Ricerca e dettagli dei film |
+| Strive School API | Gestione delle recensioni |
+| Git & GitHub | Versionamento del codice |
 
-## 🔌 API utilizzate
+---
 
-### OMDb API
-
-La [OMDb API](https://www.omdbapi.com/) fornisce i dati sui film.
-
-**Ricerca per titolo:**
-
-```text
-GET https://www.omdbapi.com/?apikey=API_KEY&s=Batman
-```
-
-Il parametro `s` restituisce un elenco di risultati, tra cui `Title`, `Year`, `imdbID` e `Poster`.
-
-**Dettaglio di un film:**
-
-```text
-GET https://www.omdbapi.com/?apikey=API_KEY&i=IMDB_ID
-```
-
-Il parametro `i` permette di recuperare le informazioni dettagliate relative a uno specifico `imdbID`.
-
-### Strive School API
-
-La Strive School API gestisce le recensioni attraverso l'endpoint:
-
-```text
-https://striveschool-api.herokuapp.com/api/comments/
-```
-
-| Metodo | Operazione |
-| --- | --- |
-| `GET /comments/{imdbID}` | Recupera le recensioni associate al film |
-| `POST /comments/` | Inserisce una recensione con commento, voto ed `elementId` |
-| `DELETE /comments/{commentId}` | Elimina una recensione tramite il suo `_id` |
-
-Le richieste utilizzano un token nell'header `Authorization: Bearer ...`.
-
-## 🧩 Componenti e struttura
+## Struttura del progetto
 
 ```text
 src/
 ├── assets/
-│   ├── netflix.logo.png
-│   └── no-poster.png
 ├── components/
 │   ├── fixedComponents/
 │   │   ├── Navigation.jsx
@@ -102,178 +57,300 @@ src/
 │   ├── MovieModal.jsx
 │   ├── MovieDetails.jsx
 │   ├── GetComment.jsx
-│   ├── CommentList.jsx
-│   └── PostComment.jsx
+│   ├── PostComment.jsx
+│   └── CommentList.jsx
 ├── data/
 │   └── api.js
 ├── App.jsx
 ├── App.css
-├── main.jsx
-└── index.css
+└── main.jsx
 ```
 
-**Ruoli principali:**
+## Componenti principali
 
-- **`App.jsx`**: conserva la query nello state e la condivide con `Navigation` e `Home` tramite props.
-- **`Navigation.jsx`**: presenta la barra di navigazione e l'input di ricerca controllato.
-- **`Home.jsx`**: sceglie se mostrare le tre saghe iniziali oppure una galleria dei risultati.
-- **`MovieGallery.jsx`**: esegue le ricerche OMDb, gestisce debounce e annullamento delle richieste, renderizza le card e controlla la modale.
-- **`MovieCard.jsx`**: mostra una locandina cliccabile e gestisce i poster non disponibili.
-- **`MovieModal.jsx`**: contiene dettagli e recensioni del film selezionato.
-- **`MovieDetails.jsx`**: recupera informazioni aggiuntive tramite `imdbID`.
-- **`GetComment.jsx`**: recupera le recensioni, permette la loro eliminazione e contiene il form di inserimento.
-- **`CommentList.jsx`**: visualizza commenti, voti e autori.
-- **`PostComment.jsx`**: invia una nuova recensione e richiede l'aggiornamento della lista.
-- **`Footer.jsx`**: riproduce il footer in stile Netflix.
-- **`data/api.js`**: centralizza endpoint e variabili d'ambiente delle API.
+| Componente | Responsabilità |
+|---|---|
+| App | Gestione dello state della ricerca e comunicazione tra Navbar e Home |
+| Navigation | Navbar responsive e barra di ricerca controllata |
+| Home | Organizzazione delle gallerie e gestione del filtro per genere |
+| Footer | Informazioni e collegamenti del footer |
+| MovieGallery | Recupero, filtraggio e visualizzazione dei film |
+| MovieCard | Visualizzazione delle locandine e gestione del click |
+| MovieModal | Modale contenente dettagli e recensioni |
+| MovieDetails | Recupero delle informazioni dettagliate del film |
+| GetComment | Recupero ed eliminazione delle recensioni |
+| PostComment | Form controllato per la pubblicazione delle recensioni |
+| CommentList | Rendering dinamico delle recensioni |
 
-## 💡 Logiche interessanti del progetto
+---
 
-### 1. State condiviso tra navbar e pagina
+## API utilizzate
 
-La query è gestita dal componente padre `App` e passata ai componenti figli tramite props:
+### OMDb API
+
+L'applicazione utilizza due endpoint per recuperare le informazioni
+relative ai film.
+
+**Ricerca per titolo**
+
+```http
+GET https://www.omdbapi.com/?apikey=API_KEY&s=Star%20Wars
+```
+
+Restituisce una lista di film contenente titolo, anno, IMDb ID,
+tipologia e locandina.
+
+**Ricerca per IMDb ID**
+
+```http
+GET https://www.omdbapi.com/?apikey=API_KEY&i=tt0120737
+```
+
+Restituisce le informazioni dettagliate del singolo film:
+
+- Titolo
+- Anno di uscita
+- Genere
+- Regista
+- Durata
+- Valutazione IMDb
+- Trama
+- Locandina
+
+### Strive School API
+
+Utilizzata per la gestione delle recensioni associate ai film attraverso il loro IMDb ID.
+
+| Metodo | Endpoint | Funzionalità |
+|---|---|---|
+| GET | `/api/comments/{imdbID}` | Recupero delle recensioni |
+| POST | `/api/comments/` | Pubblicazione di una recensione |
+| DELETE | `/api/comments/{commentId}` | Eliminazione di una recensione |
+
+Le richieste vengono autenticate attraverso un Bearer Token.
+
+---
+
+## Implementazioni principali
+
+### 1. Comunicazione tra componenti
+
+Lo state della ricerca viene gestito all'interno di `App.jsx` e condiviso con i componenti figli attraverso le props.
 
 ```jsx
-class App extends Component {
-    state = { query: "" };
+state = {
+    query: "",
+};
 
-    render() {
-        return (
-            <>
-                <Navigation
-                    query={this.state.query}
-                    changeQuery={(value) => this.setState({ query: value })}
-                />
-                <Home query={this.state.query} />
-                <Footer />
-            </>
-        );
-    }
+<Navigation
+    query={this.state.query}
+    changeQuery={(value) => this.setState({ query: value })}
+/>
+
+<Home query={this.state.query} />
+```
+
+La navbar aggiorna lo state del componente padre, mentre Home riceve il valore aggiornato e mostra dinamicamente le gallerie principali oppure i risultati della ricerca.
+
+Il filtro per genere segue lo stesso principio: viene gestito nello state di Home e trasmesso a tutte le MovieGallery, compresa quella dedicata alla ricerca.
+
+### 2. Recupero asincrono e filtro per genere
+
+L'endpoint di ricerca di OMDb non restituisce direttamente il genere dei film.
+
+Per questo motivo, quando viene selezionato un genere, vengono recuperati i dettagli dei singoli film attraverso il loro IMDb ID.
+
+```jsx
+if (genre !== "all") {
+    movies = await Promise.all(
+        movies.map((movie) =>
+            this.fetchGenre(movie, controller.signal)
+        )
+    );
+
+    movies = movies.filter((movie) =>
+        movie.Genre?.split(", ").includes(genre)
+    );
 }
 ```
 
-In `Home` un rendering condizionale sostituisce le tre gallerie con i risultati quando `query.trim()` non è vuota.
+Il metodo `fetchGenre()` mantiene le informazioni originali del film e aggiunge la proprietà `Genre`.
 
-### 2. Debounce e AbortController
+```jsx
+return {
+    ...movie,
+    Genre: data.Genre,
+};
+```
 
-`MovieGallery` attende **400 ms** dopo la modifica della ricerca prima di lanciare una nuova richiesta. Il controller interrompe le richieste precedenti:
+L'utilizzo di `Promise.all()` permette di eseguire le richieste in parallelo, mentre `filter()` seleziona solamente i film appartenenti al genere scelto.
+
+Le richieste aggiuntive vengono effettuate solamente quando è attivo un filtro, evitando chiamate non necessarie durante la visualizzazione di tutti i film.
+
+### 3. Lifecycle, debounce e AbortController
+
+Il metodo `componentDidUpdate()` permette di rilevare le modifiche alla ricerca oppure al genere selezionato.
 
 ```jsx
 componentDidUpdate(prevProps) {
-    if (prevProps.search !== this.props.search) {
+    if (
+        prevProps.search !== this.props.search ||
+        prevProps.genre !== this.props.genre
+    ) {
         this.controller?.abort();
+
         clearTimeout(this.searchTimeout);
+
+        this.setState({
+            isLoading: true,
+            fetchError: null,
+        });
 
         this.searchTimeout = setTimeout(() => {
             this.fetchMovies();
         }, 400);
     }
 }
-
-componentWillUnmount() {
-    clearTimeout(this.searchTimeout);
-    this.controller?.abort();
-}
 ```
 
-In `fetchMovies`, la chiamata utilizza `signal: controller.signal` per consentire l'annullamento.
+Il debounce di 400 ms evita di effettuare una richiesta API per ogni singolo carattere digitato.
 
-### 3. Recupero dei dettagli tramite `imdbID`
+AbortController permette invece di annullare le richieste precedenti quando viene effettuata una nuova ricerca o viene modificato il genere.
 
-Il click su una card seleziona il film. La modale passa il suo identificativo al componente `MovieDetails`, che interroga OMDb tramite il parametro `i`:
+Le richieste e i timer vengono inoltre annullati durante lo smontaggio del componente attraverso `componentWillUnmount()`.
 
-```jsx
-<MovieDetails
-    key={movie.imdbID}
-    movieId={movie.imdbID}
-/>
-```
+### 4. Aggiornamento dinamico delle recensioni
 
-### 4. Fallback delle locandine
-
-Per i film privi di poster, la card utilizza un'immagine locale. `onError` gestisce anche i link non funzionanti:
+Dopo la pubblicazione di una recensione, il componente PostComment richiama il metodo ricevuto tramite props per aggiornare la lista delle recensioni.
 
 ```jsx
-<Card.Img
-    src={movie.Poster === "N/A" ? noPoster : movie.Poster}
-    alt={movie.Title}
-    onError={(e) => {
-        if (e.currentTarget.src !== noPoster) {
-            e.currentTarget.src = noPoster;
-        }
-    }}
-/>
-```
+this.setState({
+    comment: "",
+    rate: "",
+});
 
-### 5. Recensioni: aggiornamento dopo il POST
-
-Dopo un POST riuscito, `PostComment` richiama la funzione di aggiornamento ricevuta dal componente padre:
-
-```jsx
-this.setState({ comment: "", rate: "" });
 this.props.refresh();
 ```
 
-La prop è passata da `GetComment`:
-
-```jsx
-<PostComment
-    imdbID={this.props.imdbID}
-    refresh={this.getComments}
-/>
-```
-
-### 6. Eliminazione senza ricaricare la pagina
-
-Dopo una DELETE riuscita, lo state delle recensioni viene aggiornato con `filter()`:
+In seguito all'eliminazione di una recensione, lo state viene aggiornato attraverso il metodo `filter()`.
 
 ```jsx
 this.setState((prevState) => ({
-    comments: prevState.comments.filter((item) => item._id !== id)
+    comments: prevState.comments.filter(
+        (item) => item._id !== id
+    ),
 }));
 ```
 
-## 🚀 Installazione e avvio
+Entrambe le operazioni permettono di aggiornare l'interfaccia senza ricaricare l'intera pagina.
 
-**1. Clona la repository:**
+---
+
+## Aspetto grafico
+
+L'interfaccia è ispirata al design di Netflix, attraverso l'utilizzo di un tema scuro e di elementi caratteristici di colore rosso.
+
+- Navbar responsive con logo, navigazione e barra di ricerca.
+- Gallerie organizzate in un massimo di sei locandine per sezione.
+- Card con proporzioni uniformi.
+- Effetti hover con ingrandimento e ombreggiatura.
+- Transizioni CSS fluide.
+- Spinner rossi durante il caricamento.
+- Select per il filtraggio dinamico dei generi.
+- Modali dedicate ai dettagli e alle recensioni.
+- Footer ispirato all'interfaccia originale.
+
+Il layout è realizzato attraverso il sistema a griglia di Bootstrap, adattandosi alle diverse dimensioni dello schermo.
+
+---
+
+## Gestione degli errori e caricamento
+
+L'applicazione gestisce diversi stati dell'interfaccia:
+
+- Caricamento dei dati tramite spinner.
+- Errori HTTP e risposte non valide delle API.
+- Assenza di risultati durante la ricerca o il filtraggio.
+- Locandine mancanti o non disponibili.
+- Annullamento delle richieste precedenti.
+
+La gestione degli stati avviene attraverso il rendering condizionale dei componenti React.
+
+---
+
+## Installazione e avvio
+
+Clonare la repository:
 
 ```bash
 git clone https://github.com/m1ri-C4/progetto-settimana-9.git
+```
+
+Accedere alla cartella del progetto:
+
+```bash
 cd progetto-settimana-9
 ```
 
-**2. Installa le dipendenze:**
+Installare le dipendenze:
 
 ```bash
 npm install
 ```
 
-**3. Crea un file `.env.local` nella cartella principale del progetto:**
+Creare un file `.env.local` nella cartella principale:
 
 ```env
-VITE_OMDB_KEY=la_tua_chiave_omdb
-VITE_TOKEN=il_tuo_token_strive
+VITE_OMDB_KEY=YOUR_API_KEY
+VITE_TOKEN=YOUR_STRIVE_TOKEN
 ```
 
-Per le chiavi e la documentazione consulta [OMDb API](https://www.omdbapi.com/) e la documentazione fornita per la Strive School API.
+Il file `.env.local` è escluso dal versionamento attraverso
+il file `.gitignore`.
 
-**4. Avvia il progetto:**
+Le variabili con prefisso `VITE_` sono accessibili nel frontend e non devono essere considerate segrete in produzione.
+
+Avviare il progetto:
 
 ```bash
 npm run dev
 ```
 
-**5. Genera una build di produzione (opzionale):**
+Generare la build di produzione:
 
 ```bash
 npm run build
 ```
 
-## 📱 Interfaccia
+---
 
-La pagina adotta un tema scuro ispirato a Netflix. Il layout si adatta a diverse dimensioni di schermo tramite il sistema di griglie di Bootstrap, la navbar collassabile e media query CSS personalizzate.
+## Possibili sviluppi futuri
+
+- Implementazione della paginazione dei risultati.
+- Creazione di una lista personale di film preferiti.
+- Salvataggio dei preferiti attraverso LocalStorage.
+- Implementazione di una cache per ridurre le richieste API.
+- Possibilità di modificare le recensioni pubblicate.
+- Implementazione delle modalità di visualizzazione della griglia.
+- Estensione delle funzionalità di navigazione.
+
+Attualmente il filtro per genere opera sui film restituiti dalla ricerca OMDb, non sull'intero catalogo disponibile.
 
 ---
 
-**Progetto didattico, fatto con Epicode.**
+## Obiettivi formativi
 
+Il progetto ha permesso di consolidare le conoscenze relative a:
+
+- Componenti funzionali e componenti a classe.
+- State e props.
+- Comunicazione tra componenti padre e figlio.
+- Lifecycle dei componenti React.
+- Form controllati.
+- Rendering condizionale e dinamico.
+- Operazioni GET, POST e DELETE.
+- Programmazione asincrona con async/await e Promise.all().
+- Metodi degli array: map(), filter(), slice().
+- Debounce e AbortController.
+- Gestione delle API esterne.
+- Responsive design.
