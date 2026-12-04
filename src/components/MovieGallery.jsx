@@ -19,7 +19,7 @@ class MovieGallery extends Component {
         this.setState({ isLoading: true, fetchError: null });
 
         try {
-            const response = await fetch(`${OMDB_APIURL}?apikey=${OMDB_KEY}&s=${encodeURIComponent(this.props.search)}`);
+            const response = await fetch(`${OMDB_APIURL}?apikey=${OMDB_KEY}&s=${this.props.search}`);
             if (!response.ok) { throw new Error(`HTTP ${response.status}`); }
 
             const data = await response.json();
