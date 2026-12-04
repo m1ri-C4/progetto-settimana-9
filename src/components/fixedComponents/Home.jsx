@@ -1,1 +1,36 @@
 // tre macrosezioni delle saghe dei film 
+
+import { Container, Form } from "react-bootstrap";
+import { TfiLayoutGrid2Alt } from "react-icons/tfi";
+import { TfiLayoutGrid3Alt } from "react-icons/tfi";
+
+function Home() {
+    return (
+        <main className="netflix-main bg-dark" data-bs-theme="dark">
+            <Container fluid>
+                <div className="d-flex align-items-center my-4">
+                    <h1 className="text-light">TV Shows</h1>
+                    <Form.Select className="select-home">
+                        <option value="GE">Genres</option>
+                        <option value="2">Two</option>
+                        <option value="3">Three</option>
+                    </Form.Select>
+
+                    <div className="d-flex align-items-center gap-3 ms-auto text-light">
+                        <TfiLayoutGrid2Alt size={20} />
+                        <TfiLayoutGrid3Alt size={20} />
+                    </div>
+                </div>
+
+                {/* Prima galleria */}
+
+                {/* Seconda galleria */}
+
+                {/* Terza galleria */}
+
+            </Container>
+        </main>
+    );
+}
+
+export default Home;
