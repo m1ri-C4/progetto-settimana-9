@@ -3,6 +3,7 @@
 import { Container, Form } from "react-bootstrap";
 import { TfiLayoutGrid2Alt } from "react-icons/tfi";
 import { TfiLayoutGrid3Alt } from "react-icons/tfi";
+import MovieGallery from "../MovieGallery";
 
 function Home() {
     return (
@@ -22,11 +23,11 @@ function Home() {
                     </div>
                 </div>
 
-                {/* Prima galleria */}
+                <MovieGallery  />
 
-                {/* Seconda galleria */}
+                <MovieGallery  />
 
-                {/* Terza galleria */}
+                <MovieGallery  />
 
             </Container>
         </main>
