@@ -13,8 +13,8 @@ function Home({ query }) {
                     <h1 className="text-light">TV Shows</h1>
                     <Form.Select className="select-home">
                         <option value="GE">Genres</option>
-                        <option value="2">Two</option>
-                        <option value="3">Three</option>
+                        <option value="FA">Fantasy</option>
+                        <option value="AZ">Azione</option>
                     </Form.Select>
 
                     <div className="d-flex align-items-center gap-3 ms-auto text-light">
