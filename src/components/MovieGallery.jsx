@@ -1,7 +1,6 @@
-//GET dei film della saga
 import { OMDB_APIURL, OMDB_KEY } from "../data/api";
 import { Component } from "react";
-import { Row, Col, Spinner, Alert } from "react-bootstrap";
+import { Row, Col, Alert } from "react-bootstrap";
 import MovieCard from "./MovieCard";
 import MovieModal from "./MovieModal";
 
@@ -18,64 +17,126 @@ class MovieGallery extends Component {
     searchTimeout = null;
     controller = null;
 
+    // recupera il genere di un singolo film
+    fetchGenre = async (movie, signal) => {
+
+        const response = await fetch(`${OMDB_APIURL}?apikey=${OMDB_KEY}&i=${movie.imdbID}`, { signal });
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        if (data.Response === "False") {
+            throw new Error(data.Error);
+        }
+
+        // mantiene i dati originali e aggiunge il genere
+        return { ...movie, Genre: data.Genre, };
+    };
+
+    // GET dei film
     fetchMovies = async () => {
-        // annulla la richiesta precedente
+
         this.controller?.abort();
 
-        // crea un nuovo controller
         const controller = new AbortController();
         this.controller = controller;
 
-        this.setState({ isLoading: true, fetchError: null });
+        const { search, genre } = this.props;
+
+        this.setState({
+            isLoading: true,
+            fetchError: null,
+        });
 
         try {
-            const response = await fetch(`${OMDB_APIURL}?apikey=${OMDB_KEY}&s=${this.props.search}`, { signal: controller.signal });
-            if (!response.ok) { throw new Error(`HTTP ${response.status}`); }
+            const response = await fetch(
+                `${OMDB_APIURL}?apikey=${OMDB_KEY}&s=${search.trim()}`,
+                { signal: controller.signal }
+            );
 
-            const data = await response.json();
-            if (data.Response === "False") { throw new Error(data.Error); } // controllo l'errore specifico di OMDb
-
-            // aggiorna i film solo se la richiesta non è annullata
-            if (!controller.signal.aborted) {
-                this.setState({ movies: data.Search });
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
             }
 
+            const data = await response.json();
+
+            if (data.Response === "False") {
+
+                if (data.Error === "Movie not found!") {
+                    if (!controller.signal.aborted) {
+                        this.setState({ movies: [] });
+                    }
+                    return;
+                }
+
+                throw new Error(data.Error);
+            }
+
+            let movies = data.Search;
+
+            // recupera i generi solo se è attivo un filtro
+            if (genre !== "all") {
+                movies = await Promise.all(
+                    movies.map((movie) =>
+                        this.fetchGenre(movie, controller.signal)
+                    )
+                );
+
+                // filtra i film per genere
+                movies = movies.filter((movie) =>
+                    movie.Genre?.split(", ").includes(genre)
+                );
+            }
+
+            if (!controller.signal.aborted) { this.setState({ movies }); }
         } catch (err) {
-            // ignora gli errori causati dall'annullamento
-            if (err.name !== "AbortError") {
+
+            if (err.name !== "AbortError" && !controller.signal.aborted) {
                 this.setState({ fetchError: err.message });
             }
         } finally {
             if (!controller.signal.aborted) {
-                this.setState({ isLoading: false })
+                this.setState({ isLoading: false });
             }
         }
     };
 
-    // esegue la GET al montaggio 
-    componentDidMount() { this.fetchMovies(); }
+    // GET al montaggio
+    componentDidMount() {
+        this.fetchMovies();
+    }
 
-    // aggiornamento della ricerca
+    // aggiornamento della ricerca o del genere
     componentDidUpdate(prevProps) {
-        if (prevProps.search !== this.props.search) {
 
+        if (prevProps.search !== this.props.search ||
+            prevProps.genre !== this.props.genre
+        ) {
             this.controller?.abort();
 
-            // cancella il timer precedente
             clearTimeout(this.searchTimeout);
 
-            // aspetta 400 ms prima di eseguire la GET
+            this.setState({
+                isLoading: true,
+                fetchError: null,
+            });
+
             this.searchTimeout = setTimeout(() => {
                 this.fetchMovies();
             }, 400);
         }
     }
 
-    // cancelliamo sia il timer che la richiesta in corso
-    componentWillUnmount() { clearTimeout(this.searchTimeout);  this.controller?.abort();}
+    // pulizia allo smontaggio
+    componentWillUnmount() { clearTimeout(this.searchTimeout); this.controller?.abort(); }
 
-    handleShow = (movie) => { this.setState({ showModal: true, selectedMovie: movie }); };
-    handleClose = () => { this.setState({ showModal: false, selectedMovie: null }); };
+    // apertura modale
+    handleShow = (movie) => { this.setState({ showModal: true, selectedMovie: movie, }); };
+
+    // ghiusura modale
+    handleClose = () => { this.setState({ showModal: false, selectedMovie: null, }); };
 
     render() {
         return (
@@ -86,7 +147,11 @@ class MovieGallery extends Component {
 
                 {this.state.fetchError && (<Alert variant="danger"> {this.state.fetchError}</Alert>)}
 
-                {!this.state.isLoading && !this.state.fetchError && (
+                {/* nessun film trovato */}
+                {!this.state.isLoading && !this.state.fetchError && this.state.movies.length === 0 && (
+                        <p className="text-secondary text-center py-4"> Nessun film trovato.</p>)}
+
+                {!this.state.isLoading && !this.state.fetchError && this.state.movies.length > 0 && (
                     <Row className="g-2">
                         {this.state.movies.map((movie) => (
                             <Col key={movie.imdbID} xs={6} sm={4} md={3} lg={2} >
@@ -100,5 +165,4 @@ class MovieGallery extends Component {
     }
 
 }
-
 export default MovieGallery;

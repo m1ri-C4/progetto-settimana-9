@@ -257,8 +257,6 @@ VITE_TOKEN=il_tuo_token_strive
 
 Per le chiavi e la documentazione consulta [OMDb API](https://www.omdbapi.com/) e la documentazione fornita per la Strive School API.
 
-> **Attenzione:** non caricare credenziali reali su GitHub. Le variabili `VITE_` sono accessibili nel codice frontend compilato: per un'applicazione pubblica con credenziali riservate è necessario un backend che le protegga.
-
 **4. Avvia il progetto:**
 
 ```bash

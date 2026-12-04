@@ -11,11 +11,18 @@ function Home({ query }) {
             <Container fluid>
                 <div className="d-flex align-items-center my-4">
                     <h1 className="text-light">TV Shows</h1>
-                    <Form.Select className="select-home">
-                        <option value="GE">Genres</option>
-                        <option value="FA">Fantasy</option>
-                        <option value="AZ">Azione</option>
-                    </Form.Select>
+
+                        {/* filtro per genere */}
+                        <Form.Select
+                            className="select-home"
+                            value={this.state.genre}
+                            onChange={(e) =>this.setState({ genre: e.target.value }) }
+                        >
+                            <option value="all">Genres</option>
+                            <option value="Fantasy">Fantasy</option>
+                            <option value="Action">Azione</option>
+                        </Form.Select>
+
 
                     <div className="d-flex align-items-center gap-3 ms-auto text-light">
                         <TfiLayoutGrid2Alt size={20} />
