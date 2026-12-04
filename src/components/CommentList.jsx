@@ -1,0 +1,1 @@
+//rendering delle recensioni nella modale 

@@ -1,0 +1,1 @@
+// gestione della modale dettagli del film + recensioni + valutazione 
