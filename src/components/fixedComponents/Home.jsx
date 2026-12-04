@@ -23,11 +23,11 @@ function Home() {
                     </div>
                 </div>
 
-                <MovieGallery  />
+                <MovieGallery title="Fast" search="Fast" />
 
-                <MovieGallery  />
+                <MovieGallery title="The Lord of the Rings" search="Lord of the Rings" />
 
-                <MovieGallery  />
+                <MovieGallery title="Star Wars" search="Star Wars" />
 
             </Container>
         </main>

@@ -30,3 +30,11 @@
     margin-left: 10px;
     width: 100px;
 }
+
+.movie-card {
+    cursor: pointer;
+}
+
+.movie-card img {
+    aspect-ratio: 2 / 3;
+}
