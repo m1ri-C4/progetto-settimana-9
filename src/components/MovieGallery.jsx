@@ -3,12 +3,11 @@ import { useState, useEffect } from "react";
 import { Row, Col, Alert, Spinner } from "react-bootstrap";
 import MovieCard from "./MovieCard";
 
-function MovieGallery({ search, title, genre = "all" }) {
+function MovieGallery({ search, title, genre = "all", type}) {
 
     const [movies, setMovies] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [fetchError, setFetchError] = useState(null);
-    const [selectedMovie, setSelectedMovie] = useState(null);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -36,7 +35,7 @@ function MovieGallery({ search, title, genre = "all" }) {
 
             try {
                 const response = await fetch(
-                    `${OMDB_APIURL}?apikey=${OMDB_KEY}&s=${search.trim()}`,
+                    `${OMDB_APIURL}?apikey=${OMDB_KEY}&s=${search.trim()}${type ? `&type=${type}` : ""}`,
                     { signal: controller.signal }
                 );
 
@@ -99,7 +98,7 @@ function MovieGallery({ search, title, genre = "all" }) {
             controller.abort();
         };
 
-    }, [search, genre]);
+    }, [search, genre, type]);
 
     return (
         <section className="mb-4">

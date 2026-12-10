@@ -25,7 +25,7 @@ function App() {
                 <Route path="/movies" element={<Movies />} />
                 <Route path="/list" element={<MyList />} />
                 <Route path="/recently" element={<RecentlyAdded />} />
-                <Route path="/shows" element={<TvShows />} />
+                <Route path="/shows" element={<TvShows query={query}/>} />
                 <Route path="/details/:imdbID" element={<MovieDetailsPage/>}/>
                 <Route path="*" element={<NotFound />} /> 
             </Routes>

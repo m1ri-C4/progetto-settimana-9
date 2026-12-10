@@ -13,7 +13,7 @@ function Home({ query }) {
         <main className="netflix-main bg-dark" data-bs-theme="dark">
             <Container fluid>
                 <div className="d-flex align-items-center my-4">
-                    <h1 className="text-light">TV Shows</h1>
+                    <h1 className="text-light">Home</h1>
 
                     {/* filtro per genere */}
                     <Form.Select
