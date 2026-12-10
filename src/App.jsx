@@ -1,21 +1,35 @@
-import { Component } from "react";
+import { useState } from "react";
+import { Route, Routes } from "react-router";
 import Navigation from "./components/fixedComponents/Navigation";
 import Footer from "./components/fixedComponents/Footer";
 import Home from "./components/fixedComponents/Home";
+import TvShows from "./components/TvShows";
+import RecentlyAdded from "./components/RecentlyAdded";
+import MyList from "./components/MyList";
+import Movies from "./components/Movies";
+
 import "./App.css";
 
-class App extends Component {
-    state = {query: ""};
+function App() {
 
-    render() {
-        return (
-            <>
-                <Navigation query={this.state.query}  changeQuery={(value) => this.setState({ query: value })}/>
-                <Home query={this.state.query} />
-                <Footer />
-            </>
-        );
-    }
+    const [query, setQuery] = useState('');
+
+
+    return (
+        <>
+            <Navigation query={query} changeQuery={(value) => setQuery(value)} />
+            <Routes>
+                <Route path="/" element={<Home query={query} />} />
+                <Route path="/movies" element={<Movies />} />
+                <Route path="/list" element={<MyList />} />
+                <Route path="/recently" element={<RecentlyAdded />} />
+                <Route path="/shows" element={<TvShows />} />
+                {/*<Route path="*" element={<NotFound />} />  da creare ancora la pagina not found */}
+            </Routes>
+            <Footer />
+        </>
+    );
+
 }
 
 export default App;
