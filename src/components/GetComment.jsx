@@ -1,23 +1,23 @@
 // GET e DELETE delle recensioni 
 import { STRIVE_APIURL, STRIVE_TOKEN } from "../data/api";
-import { Component } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Spinner, Alert } from "react-bootstrap";
 import CommentList from "./CommentList";
 import PostComment from "./PostComment";
 
 
-class GetComment extends Component {
-    state = {
-        comments: [],
-        isLoading: false,
-        fetchError: null,
-    };
+function GetComment({ imdbID }) {
+    const [comments, setComments] = useState([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const [fetchError, setFetchError] = useState(null);
 
-    getComments = async () => {
-        this.setState({ isLoading: true, fetchError: null });
+    const getComments = useCallback(async () => {
+        
+        setIsLoading(true);
+        setFetchError(null);
 
         try {
-            const response = await fetch(STRIVE_APIURL + this.props.imdbID, {
+            const response = await fetch(STRIVE_APIURL + imdbID, {
                 headers: {
                     Authorization: `Bearer ${STRIVE_TOKEN}`,
                 },
@@ -26,18 +26,16 @@ class GetComment extends Component {
                 throw new Error(`HTTP ${response.status}`);
             }
             const data = await response.json();
-            console.log("ID film:", this.props.imdbID);
-            console.log("Recensioni:", data);
-            this.setState({ comments: data });
+            setComments(data);
 
         } catch (err) {
-            this.setState({ fetchError: err.message });
+            setFetchError(err.message);
         } finally {
-            this.setState({ isLoading: false })
+            setIsLoading(false);
         }
-    }
+    }, [imdbID]);
 
-    deleteComment = async (id) => {
+    const deleteComment = async (id) => {
         try {
             const response = await fetch(STRIVE_APIURL + id, {
                 method: "DELETE",
@@ -46,32 +44,33 @@ class GetComment extends Component {
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}`);
             }
-            this.setState((prevState) => ({
-                comments: prevState.comments.filter((item) => item._id !== id)
-            }));
+            setComments((prev) => prev.filter((item) => item._id !== id));
 
         } catch (err) {
-            this.setState({ fetchError: err.message });
+            setFetchError(err.message);
         }
     };
 
-    componentDidMount() { this.getComments(); }
+     useEffect(() => {
+        if (imdbID) {
+            getComments();
+        }
+    }, [imdbID, getComments]);
 
-    render() {
-        return (
-            <div>
-                <h4>Recensioni</h4>
+    return (
+        <div>
+            <h4>Recensioni</h4>
 
-                {this.state.isLoading && (<Spinner animation="border" variant="danger" />)} {/*se il caricamento è in corso, mostra lo spinner*/}
+            {isLoading && (<Spinner animation="border" variant="danger" />)} {/*se il caricamento è in corso, mostra lo spinner*/}
 
-                {this.state.fetchError && (<Alert variant="danger"> {this.state.fetchError}</Alert>)} {/*se è presente un errore, mostra l'alert*/}
+            {fetchError && (<Alert variant="danger"> {fetchError}</Alert>)} {/*se è presente un errore, mostra l'alert*/}
 
-                {!this.state.isLoading && !this.state.fetchError && (<CommentList comments={this.state.comments} deleteComment={this.deleteComment} />)} {/*se il caricamento è terminato e non ci sono errori, mostra la lista delle recensioni */}
+            {!isLoading && !fetchError && (<CommentList comments={comments} deleteComment={deleteComment} />)} {/*se il caricamento è terminato e non ci sono errori, mostra la lista delle recensioni */}
 
-                <PostComment imdbID={this.props.imdbID} refresh={this.getComments} />
-            </div>
-        );
-    }
-}
+            <PostComment  key={imdbID} imdbID={imdbID} refresh={getComments} />
+        </div>
+    );
+};
+
 
 export default GetComment;

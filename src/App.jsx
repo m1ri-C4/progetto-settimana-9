@@ -7,6 +7,8 @@ import TvShows from "./components/TvShows";
 import RecentlyAdded from "./components/RecentlyAdded";
 import MyList from "./components/MyList";
 import Movies from "./components/Movies";
+import MovieDetailsPage from "./components/MovieDetailsPage";
+import NotFound from "./components/NotFound";
 
 import "./App.css";
 
@@ -24,7 +26,8 @@ function App() {
                 <Route path="/list" element={<MyList />} />
                 <Route path="/recently" element={<RecentlyAdded />} />
                 <Route path="/shows" element={<TvShows />} />
-                {/*<Route path="*" element={<NotFound />} />  da creare ancora la pagina not found */}
+                <Route path="/details/:imdbID" element={<MovieDetailsPage/>}/>
+                <Route path="*" element={<NotFound />} /> 
             </Routes>
             <Footer />
         </>

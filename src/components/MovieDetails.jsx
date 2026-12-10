@@ -1,77 +1,79 @@
 //GET dei dettagli dei film 
-import { Component } from "react";
+import { useState, useEffect } from "react";
 import { Row, Col, Spinner, Alert } from "react-bootstrap";
 import { OMDB_APIURL, OMDB_KEY } from "../data/api";
 import noPoster from "../assets/no-poster.png";
 
-class MovieDetails extends Component {
+function MovieDetails({ movieId }) {
 
-    state = {
-        details: null,
-        isLoading: true,
-        fetchError: null,
-    };
+    const [details, setDetails] = useState(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const [fetchError, setFetchError] = useState(null);
 
-    fetchDetails = async () => {
-        this.setState({ isLoading: true, fetchError: null });
 
-        try {
-            const response = await fetch(`${OMDB_APIURL}?apikey=${OMDB_KEY}&i=${this.props.movieId}`);
-            if (!response.ok) { throw new Error(`HTTP ${response.status}`); }
+    useEffect(() => {
+        const fetchDetails = async () => {
 
-            const data = await response.json();
-            if (data.Response === "False") { throw new Error(data.Error); } // controllo l'errore specifico di OMDb
+            setIsLoading(true);
+            setFetchError(null);
 
-            this.setState({ details: data });
+            try {
+                const response = await fetch(`${OMDB_APIURL}?apikey=${OMDB_KEY}&i=${movieId}`);
+                if (!response.ok) { throw new Error(`HTTP ${response.status}`); }
 
-        } catch (err) {
-            this.setState({ fetchError: err.message });
-        } finally {
-            this.setState({ isLoading: false })
-        }
-    };
+                const data = await response.json();
+                if (data.Response === "False") { throw new Error(data.Error); } // controllo l'errore specifico di OMDb
 
-    componentDidMount() { this.fetchDetails(); }
+                setDetails(data);
 
-    render() {
-        return (
-            <section>
+            } catch (err) {
+                setFetchError(err.message);
+            } finally {
+                setIsLoading(false);
+            }
+        };
 
-                {this.state.isLoading && (<div className="text-center"> <Spinner animation="border" variant="danger" /> </div>)}
+        fetchDetails();
+    }, [movieId]);
 
-                {this.state.fetchError && (<Alert variant="danger">{this.state.fetchError} </Alert>)}
+    return (
+        <section>
 
-                {this.state.details && (
-                    <Row>
-                        <Col xs={12} md={4}>
-                            <img
-                                src={!this.state.details.Poster || this.state.details.Poster === "N/A" ? noPoster : this.state.details.Poster} //gestione della locandina se non esiste
-                                alt={this.state.details.Title}
-                                className="img-fluid w-100 rounded"
+            {isLoading && (<div className="text-center"> <Spinner animation="border" variant="danger" /> </div>)}
 
-                                //gestione delle immagini che non si caricano 
-                                onError={(e) => {
-                                    if (e.currentTarget.getAttribute("src") !== noPoster) {
-                                        e.currentTarget.src = noPoster;
-                                    }
-                                }}
-                            />
-                        </Col>
+            {fetchError && (<Alert variant="danger">{fetchError} </Alert>)}
 
-                        <Col xs={12} md={8}>
-                            <p><strong>Anno:</strong> {this.state.details.Year}</p>
-                            <p><strong>Genere:</strong> {this.state.details.Genre}</p>
-                            <p><strong>Direttore:</strong> {this.state.details.Director}</p>
-                            <p><strong>Durata:</strong> {this.state.details.Runtime}</p>
-                            <p><strong>IMDb Valutazione:</strong> {this.state.details.imdbRating}/10</p>
-                            <p><strong>Storia:</strong> {this.state.details.Plot}</p>
-                        </Col>
-                    </Row>
-                )}
-            </section>
-        );
-    }
+            {details && (
+                <Row>
+                    <Col xs={12} md={4}>
+                        <img
+                            src={!details.Poster || details.Poster === "N/A" ? noPoster : details.Poster} //gestione della locandina se non esiste
+                            alt={details.Title}
+                            className="img-fluid w-100 rounded"
+
+                            //gestione delle immagini che non si caricano 
+                            onError={(e) => {
+                                if (e.currentTarget.getAttribute("src") !== noPoster) {
+                                    e.currentTarget.src = noPoster;
+                                }
+                            }}
+                        />
+                    </Col>
+
+                    <Col xs={12} md={8}>
+                        <p><strong>Anno:</strong> {details.Year}</p>
+                        <p><strong>Genere:</strong> {details.Genre}</p>
+                        <p><strong>Direttore:</strong> {details.Director}</p>
+                        <p><strong>Durata:</strong> {details.Runtime}</p>
+                        <p><strong>IMDb Valutazione:</strong> {details.imdbRating}/10</p>
+                        <p><strong>Storia:</strong> {details.Plot}</p>
+                    </Col>
+                </Row>
+            )}
+        </section>
+    );
 }
+
 
 export default MovieDetails;
 
